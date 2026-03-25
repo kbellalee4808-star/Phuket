@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BELLA × 푸켓 콘텐츠 플랜</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5f0e6;
+    --deep: #1c1c2b;
+    --teal: #0a8a8a;
+    --teal-light: #b2e0dc;
+    --coral: #e8603a;
+    --gold: #d4a843;
+    --white: #fefefe;
+    --muted: #7a7470;
+    --border: rgba(10,138,138,0.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--sand); color:var(--deep); font-family:'Noto Sans KR',sans-serif; font-weight:300; line-height:1.7; }
+
+  .hero {
+    background: var(--deep);
+    padding: 56px 40px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; top:-80px; right:-80px;
+    width:360px; height:360px; border-radius:50%;
+    background: radial-gradient(circle, rgba(10,138,138,0.25) 0%, transparent 70%);
+  }
+  .hero::after {
+    content:'🌴';
+    position:absolute; bottom:20px; right:48px;
+    font-size:120px; opacity:0.07; line-height:1;
+  }
+  .hero-label {
+    font-family:'DM Mono',monospace;
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--teal); margin-bottom:16px;
+  }
+  .hero h1 {
+    font-family:'Abril Fatface',serif;
+    font-size:clamp(38px,6vw,68px);
+    color:var(--white); line-height:1; margin-bottom:6px;
+  }
+  .hero h1 span { color:var(--gold); }
+  .hero-sub { font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:28px; margin-top:10px; }
+  .hero-concept {
+    display:inline-block;
+    background: rgba(10,138,138,0.12);
+    border:1px solid rgba(10,138,138,0.35);
+    border-radius:3px; padding:14px 20px;
+    font-size:13px; color:var(--teal-light); line-height:1.9;
+  }
+  .hero-concept strong { color:var(--gold); font-style:normal; font-weight:500; }
+
+  .pills { display:flex; gap:8px; flex-wrap:wrap; padding:28px 40px 0; }
+  .pill {
+    font-family:'DM Mono',monospace; font-size:10px;
+    letter-spacing:1.5px; text-transform:uppercase;
+    padding:6px 14px; border-radius:20px; border:1px solid;
+  }
+  .pill-teal { background:rgba(10,138,138,0.08); border-color:var(--teal); color:var(--teal); }
+  .pill-coral { background:rgba(232,96,58,0.08); border-color:var(--coral); color:var(--coral); }
+  .pill-gold { background:rgba(212,168,67,0.1); border-color:var(--gold); color:#a07820; }
+
+  .main { padding:32px 40px 60px; max-width:1200px; margin:0 auto; }
+
+  .day-plan { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:10px; }
+  .day-block {
+    background:var(--white); border:1px solid rgba(0,0,0,0.06);
+    border-radius:3px; padding:14px 12px; font-size:11.5px;
+  }
+  .day-label {
+    font-family:'DM Mono',monospace; font-size:9px;
+    letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--teal); margin-bottom:8px;
+  }
+  .day-theme { font-weight:700; font-size:12px; margin-bottom:6px; color:var(--deep); }
+  .day-items { color:#555; line-height:1.9; font-size:11.5px; }
+  .day-cam {
+    margin-top:8px; padding-top:8px;
+    border-top:1px solid rgba(0,0,0,0.06);
+    font-family:'DM Mono',monospace; font-size:9px; color:var(--coral);
+  }
+  .day-block.shoot { border-top:2px solid var(--coral); }
+  .day-block.rest { border-top:2px solid var(--teal); }
+  .day-block.info { border-top:2px solid var(--gold); }
+
+  .sec-header { display:flex; align-items:baseline; gap:14px; margin-bottom:12px; margin-top:36px; }
+  .sec-header h2 { font-family:'Abril Fatface',serif; font-size:26px; }
+  .sec-header span { font-size:12px; color:var(--muted); }
+  .divider { height:1px; background:var(--border); margin-bottom:20px; }
+
+  .ep-row { display:flex; flex-direction:column; gap:24px; margin-bottom:40px; }
+  .ep-card {
+    background:var(--white); border-radius:4px; overflow:hidden;
+    border:1px solid rgba(0,0,0,0.06);
+    display:grid; grid-template-columns:260px 1fr;
+  }
+  .ep-left {
+    background:var(--deep); padding:28px 24px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .ep-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--teal); letter-spacing:2px; margin-bottom:14px; }
+  .ep-title { font-family:'Abril Fatface',serif; font-size:18px; color:var(--white); line-height:1.25; margin-bottom:10px; }
+  .ep-hook { font-size:12px; color:rgba(255,255,255,0.45); font-style:italic; line-height:1.6; }
+  .ep-days { margin-top:18px; font-family:'DM Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:1px; }
+  .ep-right { padding:28px 28px 24px; }
+
+  .block-title {
+    font-family:'DM Mono',monospace; font-size:10px;
+    letter-spacing:2px; text-transform:uppercase;
+    color:var(--muted); margin-bottom:10px; margin-top:20px;
+  }
+  .block-title:first-child { margin-top:0; }
+
+  .thumb-box {
+    background:rgba(10,138,138,0.05); border:1px dashed var(--border);
+    border-radius:3px; padding:12px 16px; font-size:12.5px; line-height:1.8;
+  }
+  .thumb-box .label { color:var(--coral); font-weight:500; font-size:11px; }
+  .thumb-box em { color:var(--teal); font-style:normal; font-weight:500; }
+
+  .scene-list { list-style:none; display:flex; flex-direction:column; gap:0; }
+  .scene-item {
+    display:flex; gap:8px; align-items:flex-start;
+    font-size:12.5px; padding:7px 0;
+    border-bottom:1px solid rgba(0,0,0,0.04);
+  }
+  .scene-item:last-child { border-bottom:none; }
+  .s-num {
+    font-family:'DM Mono',monospace; font-size:10px;
+    background:var(--deep); color:var(--gold);
+    padding:2px 7px; border-radius:2px;
+    flex-shrink:0; height:fit-content; margin-top:2px;
+  }
+  .s-self {
+    font-family:'DM Mono',monospace; font-size:9px;
+    background:rgba(10,138,138,0.1); color:var(--teal);
+    padding:2px 6px; border-radius:2px;
+    flex-shrink:0; height:fit-content; margin-top:2px;
+  }
+  .s-ask {
+    font-family:'DM Mono',monospace; font-size:9px;
+    background:rgba(232,96,58,0.08); color:var(--coral);
+    padding:2px 6px; border-radius:2px;
+    flex-shrink:0; height:fit-content; margin-top:2px;
+  }
+  .s-text { flex:1; color:#333; line-height:1.6; }
+  .s-tip { font-size:11px; color:var(--muted); font-style:italic; margin-top:3px; }
+
+  .script-box {
+    background:#fafaf8; border-left:3px solid var(--teal);
+    padding:12px 16px; font-size:13px; line-height:1.9; color:#444; font-style:italic;
+  }
+  .script-box .note {
+    font-style:normal; font-size:11px; color:var(--muted);
+    margin-top:6px; font-family:'DM Mono',monospace;
+  }
+
+  .folder-tag {
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'DM Mono',monospace; font-size:10px;
+    background:var(--deep); color:var(--gold);
+    padding:5px 12px; border-radius:2px; margin-top:16px;
+  }
+
+  .cost-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  .cost-table th {
+    font-family:'DM Mono',monospace; font-size:10px;
+    letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); text-align:left;
+    padding:8px 12px; border-bottom:2px solid var(--border);
+  }
+  .cost-table td { padding:10px 12px; border-bottom:1px solid rgba(0,0,0,0.05); color:#333; }
+  .cost-table .total td { font-weight:700; color:var(--coral); border-top:2px solid var(--border); }
+  .cost-amt { font-family:'DM Mono',monospace; color:var(--teal); }
+
+  .strategy-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:10px; }
+  .strat-card {
+    background:var(--white); border:1px solid rgba(0,0,0,0.06);
+    border-radius:3px; padding:22px;
+  }
+  .strat-card h3 { font-size:14px; font-weight:700; margin-bottom:12px; }
+  .strat-card ul { list-style:none; padding:0; }
+  .strat-card li {
+    font-size:12.5px; line-height:1.8; color:#444;
+    padding:4px 0; border-bottom:1px solid rgba(0,0,0,0.04);
+  }
+  .strat-card li:last-child { border:none; }
+  .strat-card li::before { content:'→ '; color:var(--teal); }
+
+  @media(max-width:700px) {
+    .hero { padding:40px 20px 48px; }
+    .main { padding:24px 20px 48px; }
+    .pills { padding:20px 20px 0; }
+    .ep-card { grid-template-columns:1fr; }
+    .day-plan { grid-template-columns:repeat(3,1fr); }
+    .strategy-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">🎬 BELLA LEE · 푸켓 콘텐츠 플랜 · 4월 말 5박6일</div>
+  <h1>또 왔다,<br><span>푸켓.</span></h1>
+  <p class="hero-sub">@bellaleeon · EP.01–03 · 디지털노마드 × 가성비 힐링</p>
+  <div class="hero-concept">
+    <strong>핵심 컨셉:</strong> "몇 번 갔는데 또 간다 — 이유 있음"<br>
+    처음 가는 사람 정보 ✗ &nbsp;|&nbsp; 여러 번 갔는데 이렇게 쉰다 ✓<br>
+    <strong>디지털노마드</strong>가 고른 카페·루틴·가성비 실제 공개
+  </div>
+</div>
+
+<div class="pills">
+  <span class="pill pill-teal">5박6일</span>
+  <span class="pill pill-teal">4월 말</span>
+  <span class="pill pill-coral">브이로그</span>
+  <span class="pill pill-coral">정보형</span>
+  <span class="pill pill-gold">디지털노마드</span>
+  <span class="pill pill-gold">가성비</span>
+  <span class="pill pill-gold">재방문자 시점</span>
+</div>
+
+<div class="main">
+
+  <div class="sec-header">
+    <h2>5박6일 촬영 플랜</h2>
+    <span>🔴 집중 촬영 · 🔵 휴식+노마드 · 🟡 정보 수집</span>
+  </div>
+  <div class="divider"></div>
+  <div class="day-plan">
+    <div class="day-block shoot">
+      <div class="day-label">DAY 1</div>
+      <div class="day-theme">도착·세팅</div>
+      <div class="day-items">공항→숙소<br>동네 탐색<br>편의점 저녁<br>방 투어</div>
+      <div class="day-cam">📹 EP.01 오프닝+숙소컷</div>
+    </div>
+    <div class="day-block rest">
+      <div class="day-label">DAY 2</div>
+      <div class="day-theme">노마드 루틴</div>
+      <div class="day-items">카페 오전 작업<br>로컬 브런치<br>해변 산책<br>선셋</div>
+      <div class="day-cam">📹 EP.01 메인 + EP.02 카페컷</div>
+    </div>
+    <div class="day-block info">
+      <div class="day-label">DAY 3</div>
+      <div class="day-theme">정보 수집</div>
+      <div class="day-items">시장 탐방<br>마사지<br>올드타운<br>비용 메모</div>
+      <div class="day-cam">📹 EP.02 보조컷</div>
+    </div>
+    <div class="day-block rest">
+      <div class="day-label">DAY 4</div>
+      <div class="day-theme">찐 휴식</div>
+      <div class="day-items">늦잠<br>풀사이드<br>독서·작업<br>야시장</div>
+      <div class="day-cam">📹 B롤 수집만</div>
+    </div>
+    <div class="day-block shoot">
+      <div class="day-label">DAY 5</div>
+      <div class="day-theme">EP.03 집중</div>
+      <div class="day-items">비용 총정리<br>카메라 정면<br>영수증 정리<br>올드타운</div>
+      <div class="day-cam">📹 EP.03 전체 촬영</div>
+    </div>
+    <div class="day-block rest">
+      <div class="day-label">DAY 6</div>
+      <div class="day-theme">귀국</div>
+      <div class="day-items">공항 이동<br>아웃트로 한 마디<br>짧은 소감</div>
+      <div class="day-cam">📹 EP.01 엔딩</div>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-top:48px;">
+    <h2>에피소드 플랜</h2>
+    <span>총 3편 · 브이로그 2 + 정보형 1</span>
+  </div>
+  <div class="divider"></div>
+  <div class="ep-row">
+
+    <!-- EP 01 -->
+    <div class="ep-card">
+      <div class="ep-left">
+        <div>
+          <div class="ep-num">EP.01 · VLOG</div>
+          <div class="ep-title">또 왔다 푸켓. 이번엔 아무것도 안 하러 왔어요</div>
+          <div class="ep-hook">"관광지 하나도 없는 5박6일 디지털노마드 브이로그"</div>
+        </div>
+        <div class="ep-days">📅 DAY 1·2·6 편집 합본</div>
+      </div>
+      <div class="ep-right">
+
+        <div class="block-title">🎯 썸네일 컨셉</div>
+        <div class="thumb-box">
+          <div class="label">MAIN SHOT</div>
+          카페 창가 노트북+아이스커피 — 배경에 야자수 흐릿하게<br>
+          표정: 나른하고 편안한, 카메라 살짝 곁눈질<br>
+          텍스트: <em>"또 왔는데 관광지 제로"</em><br>
+          색감: 민트+아이보리, 밝고 여유로운 톤
+        </div>
+
+        <div class="block-title">🎥 씬 리스트 — 도착하자마자 순서대로</div>
+        <ul class="scene-list">
+          <li class="scene-item">
+            <span class="s-num">씬1</span><span class="s-self">셀카</span>
+            <div class="s-text">썸네일샷 — 카페 창가 노트북+커피 (DAY2 오전, 삼각대 필수)
+              <div class="s-tip">💡 자리 잡자마자 제일 먼저! 오전 빛 놓치면 없음</div>
+            </div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬2</span><span class="s-self">셀카</span>
+            <div class="s-text">공항 도착 — 오즈모3 들고 "또 왔다" 한 마디 (훅용 15초)
+              <div class="s-tip">💡 짧고 임팩트있게. 오프닝 훅 클립</div>
+            </div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬3</span><span class="s-self">셀카</span>
+            <div class="s-text">숙소 도착 + 방 투어 — 오즈모3 연속 워킹샷. "이 가격에 이 방" 리액션 포함</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬4</span><span class="s-self">셀카</span>
+            <div class="s-text">카페 작업 브이로그 — 노트북+손+커피 B롤, 오즈모3 로우앵글</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬5</span><span class="s-self">셀카</span>
+            <div class="s-text">편의점 저녁 언박싱 — 영수증 포함. "관광지 안 가도 이렇게 먹음"</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬6</span><span class="s-self">셀카</span>
+            <div class="s-text">해변 선셋 — 삼각대 타임랩스 + 멍때리는 컷</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬7</span><span class="s-self">셀카</span>
+            <div class="s-text">귀국 공항 아웃트로 — "다음엔 또 올 것 같다" 한 마디</div>
+          </li>
+        </ul>
+
+        <div class="block-title">🎙️ 오프닝 대본 (0–30초 훅)</div>
+        <div class="script-box">
+          "푸켓이 몇 번째냐고요? 저도 세다 포기했어요. 근데 또 왔어요. 이번엔 관광지 하나 없이, 카페에서 일하고 해변에서 멍 때리는 게 전부예요. 근데 이게 왜 이렇게 행복한지 — 같이 보실래요?"
+          <div class="note">// 카페 창가 앉아서 아이스커피 한 모금 마시고 시작</div>
+        </div>
+        <div class="folder-tag">📁 0420_PHUKET_EP01_VLOG</div>
+      </div>
+    </div>
+
+    <!-- EP 02 -->
+    <div class="ep-card">
+      <div class="ep-left">
+        <div>
+          <div class="ep-num">EP.02 · VLOG+INFO</div>
+          <div class="ep-title">푸켓에서 디지털노마드로 사는 하루</div>
+          <div class="ep-hook">"카페 투어 + 작업 루틴 + 한달살기 가능한가?"</div>
+        </div>
+        <div class="ep-days">📅 DAY 3·4 편집 합본</div>
+      </div>
+      <div class="ep-right">
+
+        <div class="block-title">🎯 썸네일 컨셉</div>
+        <div class="thumb-box">
+          <div class="label">MAIN SHOT</div>
+          야외 루프탑 카페 — 노트북+바다뷰 배경, 여유로운 표정<br>
+          텍스트: <em>"여기서 일하면 안 되잖아요"</em><br>
+          <span style="font-size:11px;color:#888;">부러움 유발 → "나도 하고싶다" 클릭 심리</span>
+        </div>
+
+        <div class="block-title">🎥 씬 리스트 — 우선순위 순</div>
+        <ul class="scene-list">
+          <li class="scene-item">
+            <span class="s-num">씬1</span><span class="s-ask">부탁</span>
+            <div class="s-text">루프탑 카페 바다뷰 전신샷 (썸네일 — 제일 먼저!)
+              <div class="s-tip">💡 카페 직원이나 옆 손님에게 부탁. 아침 일찍 가야 자리 잡힘</div>
+            </div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬2</span><span class="s-self">셀카</span>
+            <div class="s-text">카페 3곳 투어 — 각 분위기+가격+와이파이 속도 실측 클립</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬3</span><span class="s-self">셀카</span>
+            <div class="s-text">오전 루틴 — 기상→카페→작업→점심, 타임랩스식 B롤</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬4</span><span class="s-self">셀카</span>
+            <div class="s-text">로컬 시장 점심 — 3천원대 팟타이 주문+먹방, 가격판 클로즈업 필수
+              <div class="s-tip">💡 "이게 3천원" 리액션이 핵심</div>
+            </div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬5</span><span class="s-self">셀카</span>
+            <div class="s-text">노트북 덮고 수영복 전환 컷 — 편집 포인트 (일→휴식 대비)</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬6</span><span class="s-self">셀카</span>
+            <div class="s-text">태국 마사지 — 입장 전 기대 멘트, 나온 후 표정+가격 언급</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬7</span><span class="s-self">셀카</span>
+            <div class="s-text">야시장 저녁 — 음식 3가지, 총금액 공개</div>
+          </li>
+        </ul>
+
+        <div class="block-title">🎙️ 오프닝 대본</div>
+        <div class="script-box">
+          "오늘 제 하루 보여드릴게요. 푸켓에서 디지털노마드로 사는 하루예요. 관광은 없어요. 카페에서 일하고, 3천원짜리 밥 먹고, 오후엔 바다 갑니다. 이게 가능한 나라가 있다는 게 아직도 믿기지 않아요."
+          <div class="note">// 카페 작업 중 카메라 돌리면서 시작. 배경에 와이파이 속도 화면 살짝 보이게</div>
+        </div>
+        <div class="folder-tag">📁 0422_PHUKET_EP02_NOMAD</div>
+      </div>
+    </div>
+
+    <!-- EP 03 -->
+    <div class="ep-card">
+      <div class="ep-left">
+        <div>
+          <div class="ep-num">EP.03 · INFO</div>
+          <div class="ep-title">푸켓 5박6일 실제 비용 전부 공개</div>
+          <div class="ep-hook">"숙소·밥·교통·마사지 — 하루 얼마면 살 수 있나"</div>
+        </div>
+        <div class="ep-days">📅 DAY 5 집중 촬영 + 전체 정리</div>
+      </div>
+      <div class="ep-right">
+
+        <div class="block-title">🎯 썸네일 컨셉</div>
+        <div class="thumb-box">
+          <div class="label">MAIN SHOT</div>
+          지갑+영수증 들고 놀란 표정 — 또는 총액 적힌 메모지<br>
+          텍스트: <em>"5박6일에 얼마 썼냐면..."</em><br>
+          <span style="font-size:11px;color:#888;">숫자 궁금증 유발 = 클릭률 최고 포맷. 금액은 썸네일에 넣지 말 것</span>
+        </div>
+
+        <div class="block-title">🎥 씬 리스트 — 우선순위 순</div>
+        <ul class="scene-list">
+          <li class="scene-item">
+            <span class="s-num">씬1</span><span class="s-self">셀카</span>
+            <div class="s-text">썸네일샷 — 영수증 or 금액 메모 들고 (삼각대, 숙소에서)
+              <div class="s-tip">💡 귀국 전날 DAY5에 찍기. 총액 확정 후에</div>
+            </div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬2</span><span class="s-self">셀카</span>
+            <div class="s-text">카메라 정면 항목별 설명 — 숙소/식비/교통/마사지/기타 순서
+              <div class="s-tip">💡 화면에 금액 자막 띄우면서. 편집 포인트 많음</div>
+            </div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬3</span><span class="s-self">셀카</span>
+            <div class="s-text">각 항목 현장 컷 — 숙소 방, 로컬식당 가격판, 그랩 앱 화면</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬4</span><span class="s-self">셀카</span>
+            <div class="s-text">올드타운 카페 — "이 분위기에 아메리카노 2천원" 컷</div>
+          </li>
+          <li class="scene-item">
+            <span class="s-num">씬5</span><span class="s-self">셀카</span>
+            <div class="s-text">총결산 — "하루 평균 얼마, 한 달이면?" 계산하며 마무리</div>
+          </li>
+        </ul>
+
+        <div class="block-title">🎙️ 오프닝 대본</div>
+        <div class="script-box">
+          "푸켓 5박6일 실제로 얼마 썼는지 다 보여드릴게요. 항공 제외하고요. 숙소, 밥, 그랩 택시, 마사지까지 — 생각보다 많이 놀라실 수도 있어요. 적어서요."
+          <div class="note">// 카메라 정면, 바로 본론. 30초 이내로 시작</div>
+        </div>
+
+        <div class="block-title">💰 비용 레퍼런스 (촬영 전 준비)</div>
+        <table class="cost-table">
+          <tr><th>항목</th><th>예상 범위</th><th>메모</th></tr>
+          <tr><td>숙소 (5박)</td><td class="cost-amt">15–30만원</td><td>올드타운 근처 게스트하우스~부티크</td></tr>
+          <tr><td>식비 (6일)</td><td class="cost-amt">6–12만원</td><td>로컬식당 1끼 2–4천원</td></tr>
+          <tr><td>교통 (그랩)</td><td class="cost-amt">3–5만원</td><td>공항픽업 포함</td></tr>
+          <tr><td>마사지</td><td class="cost-amt">3–6만원</td><td>타이마사지 1시간 5–8천원</td></tr>
+          <tr><td>카페·기타</td><td class="cost-amt">3–5만원</td><td>아메리카노 1,500–2,500원</td></tr>
+          <tr class="total"><td><strong>총합 (항공 제외)</strong></td><td class="cost-amt"><strong>30–58만원</strong></td><td>하루 평균 5–10만원</td></tr>
+        </table>
+
+        <div class="folder-tag">📁 0424_PHUKET_EP03_COST</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 전략 -->
+  <div class="sec-header">
+    <h2>업로드 & 채널 전략</h2>
+  </div>
+  <div class="divider"></div>
+  <div class="strategy-grid">
+    <div class="strat-card">
+      <h3>📅 업로드 순서 (귀국 후)</h3>
+      <ul>
+        <li>1주차 → EP.03 비용편 먼저 (검색 유입 최대화)</li>
+        <li>2주차 → EP.01 브이로그 (구독자 락인)</li>
+        <li>3주차 → EP.02 노마드 루틴 (커뮤니티 형성)</li>
+        <li>EP.03이 미끼 → 나머지 2편으로 연결</li>
+      </ul>
+    </div>
+    <div class="strat-card">
+      <h3>🔑 제목 SEO 키워드</h3>
+      <ul>
+        <li>EP.01: "푸켓 자유여행 혼자 브이로그 2026"</li>
+        <li>EP.02: "푸켓 디지털노마드 카페 한달살기"</li>
+        <li>EP.03: "푸켓 5박6일 실제 비용 총정리 2026"</li>
+        <li>공통 태그: 푸켓, 태국여행, 혼자여행, 디지털노마드</li>
+      </ul>
+    </div>
+    <div class="strat-card">
+      <h3>📱 Shorts 뽑을 장면</h3>
+      <ul>
+        <li>편의점 저녁 금액 공개 (15초)</li>
+        <li>카페 와이파이 속도 실측 (20초)</li>
+        <li>마사지 나오고 표정 (10초)</li>
+        <li>팟타이 3천원 먹방 (15초)</li>
+      </ul>
+    </div>
+    <div class="strat-card">
+      <h3>🎯 이 컨셉이 터지는 이유</h3>
+      <ul>
+        <li>"또 왔다" — 재방문자 공감 + 초보자 궁금증 동시</li>
+        <li>관광지 제로 = 역발상 → 알고리즘 신선도 높음</li>
+        <li>디지털노마드 실제 루틴 — 저장·공유 많은 포맷</li>
+        <li>비용 구체적 숫자 — 클릭률 1위 포맷</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
